@@ -1,0 +1,25 @@
+CREATE TABLE admins(id INT AUTO_INCREMENT PRIMARY KEY,email VARCHAR(190) UNIQUE NOT NULL,password_hash VARCHAR(255) NOT NULL,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP);
+CREATE TABLE categories(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(120) UNIQUE NOT NULL,slug VARCHAR(140) UNIQUE NOT NULL,description TEXT NULL,display_order INT NOT NULL DEFAULT 0,is_active TINYINT(1) NOT NULL DEFAULT 1);
+CREATE TABLE products(id INT AUTO_INCREMENT PRIMARY KEY,name VARCHAR(190) NOT NULL,slug VARCHAR(210) UNIQUE NOT NULL,sample_key VARCHAR(64) NULL UNIQUE,category_id INT NOT NULL,short_description TEXT,description LONGTEXT,price DECIMAL(10,2) NOT NULL,sale_price DECIMAL(10,2) NULL,currency CHAR(3) NOT NULL DEFAULT 'USD',badge VARCHAR(60),image_path VARCHAR(255),gallery_images LONGTEXT NULL,download_path VARCHAR(255),file_name VARCHAR(255),file_size BIGINT DEFAULT 0,license TEXT,compatibility VARCHAR(255),warranty TEXT NULL,requirements TEXT NULL,seo_title VARCHAR(190),meta_description VARCHAR(320),seo_keywords TEXT,image_alt VARCHAR(255),is_featured TINYINT(1) DEFAULT 0,status ENUM('draft','published') NOT NULL DEFAULT 'published',availability ENUM('available','out_of_stock','coming_soon') NOT NULL DEFAULT 'available',is_sample TINYINT(1) NOT NULL DEFAULT 0,is_active TINYINT(1) DEFAULT 1,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,FOREIGN KEY(category_id) REFERENCES categories(id));
+CREATE TABLE orders(id BIGINT AUTO_INCREMENT PRIMARY KEY,order_ref VARCHAR(64) UNIQUE NOT NULL,checkout_key CHAR(64) NULL UNIQUE,product_id INT NOT NULL,email VARCHAR(190) NOT NULL,amount DECIMAL(10,2) NOT NULL,currency CHAR(3) DEFAULT 'USD',payment_provider VARCHAR(30),provider_order_id VARCHAR(190),approval_url VARCHAR(1000) NULL,provider_capture_id VARCHAR(190),payment_status VARCHAR(30) DEFAULT 'pending',download_token_hash CHAR(64),download_expires_at DATETIME,download_limit INT DEFAULT 5,download_count INT DEFAULT 0,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,paid_at DATETIME NULL,KEY idx_orders_payment_status_created(payment_status,created_at),KEY idx_orders_provider_order(provider_order_id),KEY idx_orders_provider_capture(provider_capture_id),FOREIGN KEY(product_id) REFERENCES products(id));
+CREATE TABLE downloads(id BIGINT AUTO_INCREMENT PRIMARY KEY,order_id BIGINT NOT NULL,product_id INT NOT NULL,email VARCHAR(190) NOT NULL,ip_hash CHAR(64),user_agent VARCHAR(255),downloaded_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,FOREIGN KEY(order_id) REFERENCES orders(id),FOREIGN KEY(product_id) REFERENCES products(id));
+CREATE TABLE payment_webhook_events(provider_event_id VARCHAR(190) PRIMARY KEY,event_type VARCHAR(100) NOT NULL,provider_order_id VARCHAR(190) NULL,provider_capture_id VARCHAR(190) NULL,order_id BIGINT NULL,processing_status ENUM('processed','ignored') NOT NULL,received_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,KEY idx_payment_webhook_order(order_id),FOREIGN KEY(order_id) REFERENCES orders(id) ON DELETE SET NULL);
+CREATE TABLE download_events(id BIGINT AUTO_INCREMENT PRIMARY KEY,source_download_id BIGINT NULL UNIQUE,order_id BIGINT NULL,product_id INT NULL,customer_email VARCHAR(190) NULL,status ENUM('success','failure') NOT NULL,failure_reason VARCHAR(48) NULL,ip_hash CHAR(64) NULL,user_agent VARCHAR(255) NULL,created_at TIMESTAMP DEFAULT CURRENT_TIMESTAMP,KEY idx_download_events_created(created_at),KEY idx_download_events_order(order_id),KEY idx_download_events_product(product_id),KEY idx_download_events_email(customer_email),FOREIGN KEY(order_id) REFERENCES orders(id) ON DELETE SET NULL,FOREIGN KEY(product_id) REFERENCES products(id) ON DELETE SET NULL);
+CREATE TABLE checkout_rate_limits(ip_hash CHAR(64) PRIMARY KEY,window_started_at DATETIME NOT NULL,request_count INT UNSIGNED NOT NULL DEFAULT 0,KEY idx_checkout_rate_window(window_started_at));
+CREATE TABLE settings(setting_key VARCHAR(100) PRIMARY KEY,setting_value TEXT);
+INSERT IGNORE INTO categories(name,slug,description,display_order) VALUES
+('3D Rooms & Interiors','3d-rooms-interiors','3D interior scenes and room assets.',10),
+('Blender 3D Models','blender-3d-models','Legacy Blender model category.',20),
+('Characters & Creatures','characters-creatures','Legacy character and creature category.',30),
+('Environments','environments','Legacy environment category.',40),
+('Materials & Textures','materials-textures','Materials and texture resources.',50),
+('Software & Plugins','software-plugins','Creative software and plugins.',60),
+('Graphic Design & Templates','graphic-design-templates','Legacy graphic design and template category.',70),
+('Digital Art & Assets','digital-art-assets','Legacy digital art and asset category.',80),
+('Custom 3D Services','custom-3d-services','Custom 3D creation services.',90),
+('Other Digital Products','other-digital-products','Other digital products.',100),
+('3D Models','3d-models','3D models and assets.',110),
+('3D Characters','3d-characters','3D character assets.',120),
+('Environments & Assets','environments-assets','Environment and asset packs.',130),
+('Graphic Templates','graphic-templates','Graphic design templates.',140),
+('Digital Art','digital-art','Digital art products.',150);

@@ -1,0 +1,113 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>RENDERX — Digital Creation Marketplace</title>
+  <meta name="description" content="Shop premium Blender 3D models, 3D rooms, environments, materials, software and digital assets.">
+  <meta name="keywords" content="Blender 3D models, 3D rooms, digital assets, Blender materials, 3D environments, software">
+  <meta name="theme-color" content="#08060D">
+  <link rel="icon" type="image/svg+xml" href="assets/favicon.svg">
+  <link rel="stylesheet" href="assets/style.css">
+</head>
+<body>
+  <header class="top">
+    <a class="brand" href="index.html" aria-label="RENDERX home">RENDER<span>X</span></a>
+    <nav id="mainNavigation" aria-label="Main navigation">
+      <a href="#catalog">Marketplace</a><a href="#categories">Categories</a><a href="#faq">FAQ</a><a href="#support">Support</a>
+    </nav>
+    <a class="admin" href="admin/login.php">Admin</a>
+    <button class="hamb" type="button" aria-label="Toggle navigation" aria-controls="mainNavigation" aria-expanded="false">☰</button>
+  </header>
+
+  <main>
+    <section class="hero">
+      <div class="heroText">
+        <small>THE DIGITAL CREATION MARKETPLACE</small>
+        <div class="hero-brand">RENDER<span>X</span></div>
+        <h1>Build worlds.<br><em>Render ideas.</em></h1>
+        <p>Premium 3D assets, Blender projects, creative tools and digital products — made for creators who think beyond the frame.</p>
+        <a class="btn light" href="#catalog">Explore the marketplace <span aria-hidden="true">&nbsp;↗</span></a>
+        <a class="btn outline" href="#categories">Browse categories</a>
+        <div class="stats">
+          <span><b>3D / CGI</b>Creator-made assets</span>
+          <span><b>INSTANT</b>Digital delivery</span>
+          <span><b>GLOBAL</b>Made for creators</span>
+        </div>
+      </div>
+      <div class="heroVisual" aria-hidden="true">
+        <div class="halo"></div><div class="metal"></div><div class="ring"></div>
+        <small>CREATE&nbsp; / &nbsp;EXPLORE&nbsp; / &nbsp;RENDER</small>
+      </div>
+    </section>
+
+    <section class="wrap" id="categories">
+      <div class="heading">
+        <div><small>FIND YOUR NEXT ASSET</small><h2>Explore categories</h2></div>
+        <p>From a single prop to a complete 3D environment.</p>
+      </div>
+      <div class="cats" id="categoriesGrid"></div>
+    </section>
+
+    <section class="wrap catalog" id="catalog">
+      <div class="heading">
+        <div><small>CURATED FOR CREATORS</small><h2>Explore products</h2></div>
+        <div class="filters">
+          <input id="search" type="search" placeholder="Search products" aria-label="Search products">
+          <select id="filter" aria-label="Filter by category"><option value="">All categories</option></select>
+        </div>
+      </div>
+      <div class="products" id="products" aria-live="polite">
+        <p class="empty-state">Loading products…</p>
+      </div>
+    </section>
+
+    <section class="feature">
+      <small>MADE FOR DIGITAL CREATORS</small>
+      <h2>Your next project<br>starts <em>here.</em></h2>
+      <a class="btn light" href="#catalog">Discover assets <span aria-hidden="true">&nbsp;↗</span></a>
+    </section>
+
+    <section class="wrap faq" id="faq">
+      <small>NEED TO KNOW</small>
+      <h2>Frequently asked questions</h2>
+      <details><summary>How do I purchase a product?</summary><p>Choose a product, enter your email at checkout and complete payment through the available payment provider.</p></details>
+      <details><summary>How will I receive my files?</summary><p>After PayPal verifies your payment, a secure download option appears on the checkout result page. Email delivery is not currently enabled.</p></details>
+      <details><summary>Is delivery instant?</summary><p>Digital delivery is automatic after verified payment. A payment provider or email service may occasionally take time to respond.</p></details>
+      <details><summary>Which file formats are supported?</summary><p>Depending on the product: BLEND, ZIP, FBX, OBJ, GLB and other formats listed on the product page.</p></details>
+      <details><summary>Can I use products commercially?</summary><p>Usage rights vary by product. Read the license displayed on each product page.</p></details>
+      <details><summary>What if my download does not work?</summary><p>Contact support with your order email and order reference.</p></details>
+    </section>
+
+    <section class="support" id="support">
+      <div><small>WE'RE HERE TO HELP</small><h2>Questions? Talk to us.</h2><p>Need help with an order, download or custom 3D project?</p></div>
+      <a class="btn light" href="mailto:support@yourdomain.com">Contact support <span aria-hidden="true">&nbsp;↗</span></a>
+    </section>
+  </main>
+
+  <footer>
+    <a class="brand" href="index.html">RENDER<span>X</span></a>
+    <span>© 2026 RENDERX. Digital assets for creators.</span>
+    <div class="footer-links">
+      <a href="https://discord.com/" target="_blank" rel="noopener noreferrer">Discord</a>
+      <a href="https://www.whatsapp.com/" target="_blank" rel="noopener noreferrer">WhatsApp</a>
+      <a href="privacy.html">Privacy</a><a href="terms.html">Terms</a><a href="refunds.html">Refunds</a>
+    </div>
+  </footer>
+
+  <div class="modal" id="checkout" role="dialog" aria-modal="true" aria-labelledby="buyTitle">
+    <div class="modalbox">
+      <button id="close" type="button" aria-label="Close checkout">×</button>
+      <small>SECURE CHECKOUT</small>
+      <h2 id="buyTitle">Product</h2>
+      <h3 id="buyPrice"></h3>
+      <label for="email">Email for your order</label>
+      <input id="email" type="email" placeholder="you@example.com" autocomplete="email">
+      <p id="buyError" class="hint" role="status"></p>
+      <button id="pay" type="button" class="btn light full">Continue to payment</button>
+      <p class="hint">Download is unlocked only after verified payment.</p>
+    </div>
+  </div>
+  <script src="assets/app.js"></script>
+</body>
+</html>
